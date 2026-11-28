@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { DEFAULT_WEB_LOCALE, explicitUiLocale, LOCALE_META, localeSlug, UI_LOCALES, type UiLocale } from '../shared/locales'
 import { openEditionUrl } from '../shared/edition-links'
 import { privacyCopy } from '../src/data-privacy/copy'
+import { copyText } from '../src/i18n/copy'
 import { publicWords } from './public-copy'
 
 const SOURCE = 'https://github.com/yuanqishen666/local-language-coach'
@@ -10,6 +11,16 @@ const escape = (value: string) => value.replace(/[&<>"']/gu, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]!)
 const link = (href: string, label: string) => `<a href="${escape(href)}">${escape(label)}</a>`
+
+const backScript = `
+const back = document.querySelector('[data-public-back]')
+back?.addEventListener('click', (event) => {
+  if (history.length <= 1) return
+  event.preventDefault()
+  history.back()
+})
+`.trim()
+const backFile = `assets/privacy-back-${createHash('sha256').update(backScript).digest('hex').slice(0, 12)}.js`
 
 const modelScript = `
 const line = document.querySelector('[data-privacy-model]')
@@ -37,6 +48,9 @@ const styles = `<style>
   [data-public] p { max-width: 68ch; margin: 0 0 .8rem }
   [data-public] a, [data-public] button { color: inherit }
   [data-public] button { font: inherit; padding: .4rem .85rem; cursor: pointer }
+  [data-public] .public-back { width: 2.25rem; height: 2.25rem; display: inline-grid; place-items: center; border-radius: 50%; background: #fff; font-size: 1.25rem; line-height: 1; text-decoration: none }
+  [data-public] .public-back:hover { color: #fff; background: #161616 }
+  [data-public] .public-back:focus-visible { outline: 2px solid #2b46f1; outline-offset: 2px }
   [data-public] nav, [data-public] footer, [data-public] .public-actions { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 1rem 0 }
   [data-public] section { padding: clamp(1rem, 4vw, 2rem); border-radius: 1.25rem; background: #fff; margin-top: 1rem }
   [data-public] pre { white-space: pre-wrap; overflow-wrap: anywhere }
@@ -150,12 +164,12 @@ function privacyPage(config: ResolvedConfig, locale?: UiLocale) {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="${escape(copy.open[0])}">
     <title>${escape(title)}</title>${styles}${metadata(config, locale, 'privacy')}</head>
-    <body><main data-public data-qs-id="qs-data-privacy"><header><h1>${escape(words.privacy)}</h1></header>
+    <body><main data-public data-qs-id="qs-data-privacy"><header><a class="public-back" href="${escape(openEditionUrl(config.base, locale))}" aria-label="${escape(copyText('common.back', lang))}" data-public-back data-qs-id="qs-data-privacy-back"><span aria-hidden="true">←</span></a><h1>${escape(words.privacy)}</h1></header>
     <section><h2>${escape(copy.openTitle)}</h2>${paragraphs([...copy.open, words.backup])}</section>
     ${beta ? `<section><h2>${escape(words.beta)}</h2><p hidden data-privacy-model="${escape(`${beta}api/pro/model`)}" data-model-text="${escape(copy.model)}"></p>${paragraphs([...copy.beta, words.session])}</section>` : ''}
     <footer>${link(SOURCE, words.repository)}${link(`${SOURCE}/blob/main/LICENSE`, words.license)}
     ${link(`${SOURCE}/issues`, words.issues)}${contact && /^(?:mailto:|https:\/\/)/iu.test(contact) ? link(contact, words.contact) : ''}</footer>
-    </main>${beta ? `<script type="module" src="${escape(`${config.base}${modelFile}`)}"></script>` : ''}</body></html>`
+    </main><script type="module" src="${escape(`${config.base}${backFile}`)}"></script>${beta ? `<script type="module" src="${escape(`${config.base}${modelFile}`)}"></script>` : ''}</body></html>`
 }
 
 function requestLocale(url: string, base: string) {
@@ -173,9 +187,9 @@ export function publicPages(): Plugin {
       server.middlewares.use((request, response, next) => {
         const url = request.url ?? '/'
         const pathname = new URL(url, 'http://localhost').pathname
-        if (pathname === `/${modelFile}`) {
+        if (pathname === `/${backFile}` || pathname === `/${modelFile}`) {
           response.setHeader('Content-Type', 'text/javascript; charset=utf-8')
-          response.end(modelScript)
+          response.end(pathname === `/${backFile}` ? backScript : modelScript)
           return
         }
         if (!/^\/(?:[a-z]{2}\/)?privacy\/?$/u.test(pathname)) return next()
@@ -199,6 +213,7 @@ export function publicPages(): Plugin {
         const template = index.source.toString()
         index.source = appPage(template, config)
         const emit = (fileName: string, source: string) => this.emitFile({ type: 'asset', fileName, source })
+        emit(backFile, backScript)
         if (betaBase(config)) emit(modelFile, modelScript)
         emit('privacy/index.html', privacyPage(config))
         emit('404.html', `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Yujian</title>${styles}</head><body><main data-public><h1>Page not found</h1><p>${link(openEditionUrl(config.base), 'Yujian')}</p>${languages(config.base, DEFAULT_WEB_LOCALE)}</main></body></html>`)

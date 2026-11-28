@@ -1,15 +1,26 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import { normalizeUiLocale } from '../../shared/locales'
 import { runsForOneself } from '../install'
+import Icon from '../lab/kit/Icon.vue'
 import { betaLabelsFor, betaPath } from './index'
 import { privacyCopy } from './copy'
 
 const { t, locale } = useI18n()
+const router = useRouter()
 const words = computed(() => privacyCopy[normalizeUiLocale(locale.value)])
 const beta = !runsForOneself()
 const model = ref('')
+
+function goBack() {
+  if (typeof window.history.state?.back === 'string') {
+    router.back()
+    return
+  }
+  void router.push('/')
+}
 
 onMounted(async () => {
   const endpoint = beta ? 'api/pro/model' : betaPath && `${betaPath}api/pro/model`
@@ -23,7 +34,10 @@ onMounted(async () => {
 
 <template>
   <article class="y-page narrow privacy" data-qs-id="qs-data-privacy">
-    <header class="y-head"><h1 data-content-source-exempt="requested-data-and-privacy-title">{{ t('settings.dataTitle') }}</h1></header>
+    <header class="y-head">
+      <button type="button" class="y-ic" :aria-label="t('common.back')" data-qs-id="qs-data-privacy-back" @click="goBack"><Icon name="back" :size="16" :weight="2" /></button>
+      <h1 data-content-source-exempt="requested-data-and-privacy-title">{{ t('settings.dataTitle') }}</h1>
+    </header>
     <section>
       <h2 data-content-source-exempt="open-web-edition">{{ words.openTitle }}</h2>
       <p v-for="(paragraph, index) in words.open" :key="index" data-content-source-exempt="open-web-storage-model-and-backup-behavior">{{ paragraph }}</p>

@@ -1,0 +1,595 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "key": "dialogue.01",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.02",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.03",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.04",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.05",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.06",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.07",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.08",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.09",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.10",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.11",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.12",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.13",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.14",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.15",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.16",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.17",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.18",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.19",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.20",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.21",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.22",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.23",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.24",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.25",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.26",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.27",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.28",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.29",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.30",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.31",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.32",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.33",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.34",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.35",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.36",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.37",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.38",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.39",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.40",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.41",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.42",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.43",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.44",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.45",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.46",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.47",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.48",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.49",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "dialogue.50",
+      "kind": "dialogue",
+      "source": "Campaign dialogue brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.footer.01",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.footer.02",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.footer.03",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.index.01",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.index.02",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.index.03",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.series",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.subtitle.01",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.subtitle.02",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.subtitle.03",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.title.01",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.title.02",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "poster.title.03",
+      "kind": "campaign-copy",
+      "source": "Campaign editorial brief approved in this task, 2026-11-28",
+      "owner": "Growth Content",
+      "required": false
+    },
+    {
+      "key": "ui.call",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Conversation.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.composer.keys",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Conversation.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.composer.placeholder",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Conversation.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.language",
+      "kind": "ui-label",
+      "source": "src/lab/brick/Shell.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.level",
+      "kind": "ui-label",
+      "source": "src/lab/brick/Shell.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.nav.chat",
+      "kind": "ui-label",
+      "source": "src/lab/brick/Shell.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.nav.history",
+      "kind": "ui-label",
+      "source": "src/lab/brick/Shell.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.nav.memory",
+      "kind": "ui-label",
+      "source": "src/lab/brick/Shell.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.nav.progress",
+      "kind": "ui-label",
+      "source": "src/lab/brick/Shell.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.nav.review",
+      "kind": "ui-label",
+      "source": "src/lab/brick/Shell.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.nav.words",
+      "kind": "ui-label",
+      "source": "src/lab/brick/Shell.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.note.copy.01",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Turn.vue and campaign language review",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.note.copy.02",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Turn.vue and campaign language review",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.note.copy.03",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Turn.vue and campaign language review",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.note.label.01",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Turn.vue and campaign language review",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.note.label.02",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Turn.vue and campaign language review",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.note.label.03",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Turn.vue and campaign language review",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.product",
+      "kind": "ui-label",
+      "source": "src/lab/brick/Shell.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.scene.partner",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Conversation.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.scene.title",
+      "kind": "ui-label",
+      "source": "src/lab/daily/Conversation.vue",
+      "owner": "Product Design",
+      "required": false
+    },
+    {
+      "key": "ui.settings",
+      "kind": "ui-label",
+      "source": "src/lab/brick/Shell.vue",
+      "owner": "Product Design",
+      "required": false
+    }
+  ],
+  "required_states": []
+}
+
