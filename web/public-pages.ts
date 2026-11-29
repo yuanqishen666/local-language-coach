@@ -1,12 +1,11 @@
 import type { Plugin, ResolvedConfig } from 'vite'
 import { createHash } from 'node:crypto'
 import { DEFAULT_WEB_LOCALE, explicitUiLocale, LOCALE_META, localeSlug, UI_LOCALES, type UiLocale } from '../shared/locales'
-import { openEditionUrl } from '../shared/edition-links'
+import { openEditionUrl, SOURCE_REPOSITORY } from '../shared/edition-links'
 import { privacyCopy } from '../src/data-privacy/copy'
 import { copyText } from '../src/i18n/copy'
 import { publicWords } from './public-copy'
 
-const SOURCE = 'https://github.com/yuanqishen666/local-language-coach'
 const escape = (value: string) => value.replace(/[&<>"']/gu, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]!)
@@ -44,11 +43,13 @@ const styles = `<style>
   html:has([data-public]) { color: #161616; background: #f1efea; font: 100%/1.6 system-ui, sans-serif }
   [data-public] { box-sizing: border-box; max-width: 46rem; margin: 6vh auto; padding: 0 1.25rem 2rem }
   [data-public] h1 { line-height: 1.15; margin: 0 0 1rem }
+  [data-public] > header { display: flex; align-items: safe center; gap: .875rem; margin-bottom: 1rem }
+  [data-public] > header h1 { min-inline-size: 0; margin: 0 }
   [data-public] h2 { line-height: 1.3; margin: 0 0 .5rem }
   [data-public] p { max-width: 68ch; margin: 0 0 .8rem }
   [data-public] a, [data-public] button { color: inherit }
   [data-public] button { font: inherit; padding: .4rem .85rem; cursor: pointer }
-  [data-public] .public-back { width: 2.25rem; height: 2.25rem; display: inline-grid; place-items: center; border-radius: 50%; background: #fff; font-size: 1.25rem; line-height: 1; text-decoration: none }
+  [data-public] .public-back { flex: 0 0 auto; width: 2.25rem; height: 2.25rem; display: inline-grid; place-items: center; border-radius: 50%; background: #fff; font-size: 1.25rem; line-height: 1; text-decoration: none }
   [data-public] .public-back:hover { color: #fff; background: #161616 }
   [data-public] .public-back:focus-visible { outline: 2px solid #2b46f1; outline-offset: 2px }
   [data-public] nav, [data-public] footer, [data-public] .public-actions { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 1rem 0 }
@@ -165,10 +166,11 @@ function privacyPage(config: ResolvedConfig, locale?: UiLocale) {
     <meta name="description" content="${escape(copy.open[0])}">
     <title>${escape(title)}</title>${styles}${metadata(config, locale, 'privacy')}</head>
     <body><main data-public data-qs-id="qs-data-privacy"><header><a class="public-back" href="${escape(openEditionUrl(config.base, locale))}" aria-label="${escape(copyText('common.back', lang))}" data-public-back data-qs-id="qs-data-privacy-back"><span aria-hidden="true">←</span></a><h1>${escape(words.privacy)}</h1></header>
-    <section><h2>${escape(copy.openTitle)}</h2>${paragraphs([...copy.open, words.backup])}</section>
+    <section><h2>${escape(copy.openTitle)}</h2>${paragraphs([...copy.open, words.backup])}
+    <footer>${link(SOURCE_REPOSITORY, words.repository)}${link(`${SOURCE_REPOSITORY}/blob/main/LICENSE`, words.license)}
+    ${link(`${SOURCE_REPOSITORY}/issues`, words.issues)}</footer></section>
     ${beta ? `<section><h2>${escape(words.beta)}</h2><p hidden data-privacy-model="${escape(`${beta}api/pro/model`)}" data-model-text="${escape(copy.model)}"></p>${paragraphs([...copy.beta, words.session])}</section>` : ''}
-    <footer>${link(SOURCE, words.repository)}${link(`${SOURCE}/blob/main/LICENSE`, words.license)}
-    ${link(`${SOURCE}/issues`, words.issues)}${contact && /^(?:mailto:|https:\/\/)/iu.test(contact) ? link(contact, words.contact) : ''}</footer>
+    ${contact && /^(?:mailto:|https:\/\/)/iu.test(contact) ? `<footer>${link(contact, words.contact)}</footer>` : ''}
     </main><script type="module" src="${escape(`${config.base}${backFile}`)}"></script>${beta ? `<script type="module" src="${escape(`${config.base}${modelFile}`)}"></script>` : ''}</body></html>`
 }
 

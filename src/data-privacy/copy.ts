@@ -11,7 +11,7 @@ export const privacyCopy = {
   'zh-CN': {
     openTitle: '开源网页版',
     open: [
-      '对话、词本、复习记录、记忆、学习进度、偏好和模型密钥都保存在当前浏览器里。开源网页版无需注册，语见的服务器不会收到这些记录。换设备或浏览器时，记录不会自动跟过去。',
+      '开源网页版由 GitHub 仓库里的源码构建，「使用许可」对应这个项目的许可文件，「提交问题」会进入同一项目的问题列表。你的数据都保存在当前浏览器为本站划出的私有存储区，逻辑目录是 /data/：对话、词本、复习记录、记忆和学习进度在 /data/app.db，其他学习档案在 /data/profile-<id>.db，偏好设置在 /data/config.json，模型 API Key 在 /data/secrets.json，模型用量在 /data/usage.db。开源网页版无需注册，语见的服务器不会收到这些记录；换设备或浏览器时，记录也不会自动跟过去。',
       '你选择的模型服务会收到完成当前请求所需的内容，例如你发的消息、相关对话或记忆。使用语音输入时，音频可能由浏览器的语音服务或所选模型服务处理。内容如何留存由相应服务的隐私政策决定。',
       '你可以在「对话记录」「词本」和「我的记忆」里查看并删除相应内容，在「进步」里查看学习记录。要删除这个浏览器里的全部语见数据（包括设置和模型密钥），可以在浏览器设置里清除本站的网站数据。删除前可先下载备份。',
       '侧栏的「备份」可以下载或恢复完整备份。恢复备份会替换当前浏览器里的数据。备份里也有模型密钥，请妥善保管。只想带走一部分内容，可以在对话里导出文本，在「我的记忆」里导出记忆，或从「词本」导出到 Anki。',
@@ -26,7 +26,7 @@ export const privacyCopy = {
   'en-US': {
     openTitle: 'Open-source web app',
     open: [
-      'Chats, saved words, review history, memories, progress, preferences, and model keys stay in this browser. The web app works without an account. Yujian’s server doesn’t receive those records, and they won’t follow you automatically to another browser or device.',
+      'The open-source web app is built from the code in the GitHub repository. License opens the project’s license file, and Report an issue goes to the same project’s issue tracker. Your data stays in this site’s private browser storage, under the logical /data/ directory: chats, saved words, review history, memories, and progress are in /data/app.db; additional learning profiles use /data/profile-<id>.db; preferences are in /data/config.json; model API keys are in /data/secrets.json; and model usage is in /data/usage.db. You don’t need an account, Yujian’s server never receives these records, and they don’t move automatically to another browser or device.',
       'The model service you choose receives what it needs for the current request, such as your message, relevant chat history, or memories. With voice input, your browser’s speech service or your model provider may process the audio. Each service’s privacy policy explains what it keeps.',
       'You can view and delete entries in Conversations, Wordbook, and Memories, and see your learning activity in Progress. To remove all Yujian data from this browser, including settings and model keys, clear this site’s data in your browser settings. You can save a backup first.',
       'Use Backup in the sidebar to download or restore a full copy. Restoring a backup replaces the data in this browser. The backup also holds your model keys, so keep it somewhere private. To take just part of your data, export a chat as text, download your memories, or export saved words to Anki.',
@@ -41,7 +41,7 @@ export const privacyCopy = {
   'es-419': {
     openTitle: 'Versión web de código abierto',
     open: [
-      'Tus conversaciones, palabras guardadas, repasos, recuerdos, avances, preferencias y claves de los modelos se quedan en este navegador. La versión web funciona sin cuenta y el servidor de Yujian no recibe esos datos. Si cambias de navegador o de dispositivo, tus registros no se trasladan solos.',
+      'La versión web de código abierto se crea con el código del repositorio de GitHub. Licencia abre la licencia del proyecto e Informar de un problema lleva al registro de incidencias del mismo proyecto. Tus datos se guardan en el espacio privado que el navegador reserva para este sitio, dentro del directorio lógico /data/: las conversaciones, las palabras guardadas, los repasos, los recuerdos y el progreso están en /data/app.db; los perfiles de aprendizaje adicionales, en /data/profile-<id>.db; las preferencias, en /data/config.json; las claves API de los modelos, en /data/secrets.json; y el uso de los modelos, en /data/usage.db. No necesitas una cuenta, el servidor de Yujian no recibe estos datos y los registros no se trasladan solos a otro navegador o dispositivo.',
       'El servicio de modelos que elijas recibe lo necesario para atender tu solicitud, como tu mensaje, conversaciones anteriores o recuerdos relacionados. Si usas la entrada de voz, el servicio de reconocimiento del navegador o el del modelo puede procesar el audio. Cada servicio explica en su política de privacidad qué conserva.',
       'En el historial de conversaciones, el vocabulario y tus recuerdos puedes consultar y borrar elementos. En Progreso puedes ver tu actividad. Si quieres borrar también las preferencias y las claves, elimina los datos de este sitio en la configuración del navegador. Puedes guardar una copia antes.',
       'Desde Copia, en la barra lateral, puedes descargar o restaurar una copia completa. Al restaurarla, se reemplazan los datos de este navegador. Guárdala en un lugar privado porque incluye tus claves. También puedes exportar una conversación como texto, descargar tus recuerdos o llevar el vocabulario a Anki.',
@@ -56,7 +56,7 @@ export const privacyCopy = {
   'fr-FR': {
     openTitle: 'Version web open source',
     open: [
-      'Vos conversations, mots enregistrés, révisions, souvenirs, progrès, préférences et clés de modèle restent dans ce navigateur. La version web fonctionne sans compte et le serveur de Yujian ne reçoit pas ces données. Elles ne vous suivent pas automatiquement si vous changez de navigateur ou d’appareil.',
+      'La version web open source est construite à partir du code du dépôt GitHub. Licence ouvre la licence du projet et Signaler un problème renvoie vers le suivi des problèmes de ce même projet. Vos données restent dans l’espace privé réservé à ce site par le navigateur, sous le répertoire logique /data/ : les conversations, les mots enregistrés, les révisions, les souvenirs et la progression se trouvent dans /data/app.db ; les profils d’apprentissage supplémentaires dans /data/profile-<id>.db ; les préférences dans /data/config.json ; les clés API des modèles dans /data/secrets.json ; et l’utilisation des modèles dans /data/usage.db. Aucun compte n’est nécessaire, le serveur de Yujian ne reçoit pas ces données et elles ne passent pas automatiquement sur un autre navigateur ou appareil.',
       'Le service de modèle que vous choisissez reçoit ce dont il a besoin pour traiter votre demande, par exemple votre message, les échanges précédents ou des souvenirs utiles. Si vous dictez un message, le service de reconnaissance vocale de votre navigateur ou du modèle peut traiter l’audio. La politique de confidentialité de chaque service précise ce qu’il conserve.',
       'Vous pouvez consulter et effacer des éléments dans l’historique des conversations, le carnet de mots et vos souvenirs. La page Progression présente votre activité. Pour tout effacer de ce navigateur, y compris vos réglages et vos clés, supprimez les données du site dans les paramètres du navigateur. Vous pouvez d’abord enregistrer une sauvegarde.',
       'La rubrique Sauvegarde, dans la barre latérale, permet de télécharger ou de restaurer une copie complète. La restauration remplace les données de ce navigateur. Gardez la copie dans un endroit sûr, car elle contient vos clés de modèle. Vous pouvez aussi exporter une conversation en texte, télécharger vos souvenirs ou envoyer vos mots dans Anki.',
@@ -71,7 +71,7 @@ export const privacyCopy = {
   'ja-JP': {
     openTitle: 'オープンソースのウェブ版',
     open: [
-      '会話、単語帳、復習履歴、記憶、学習の進み具合、設定、モデルのキーは、このブラウザに保存されます。アカウント登録は不要で、これらの記録は語見のサーバーには送られません。別のブラウザや端末には自動で引き継がれません。',
+      'オープンソースのウェブ版は、GitHub リポジトリのソースコードからビルドされています。「ライセンス」はこのプロジェクトのライセンスファイル、「問題を報告」は同じプロジェクトの Issue 一覧につながります。データはこのサイト専用のブラウザ内プライベートストレージに保存され、論理上の保存先は /data/ です。会話、単語帳、復習履歴、記憶、学習の進み具合は /data/app.db、追加の学習プロファイルは /data/profile-<id>.db、設定は /data/config.json、モデルの API キーは /data/secrets.json、モデルの利用量は /data/usage.db に入ります。アカウント登録は不要で、語見のサーバーには送られず、別のブラウザや端末にも自動で引き継がれません。',
       '選んだモデルのサービスには、返答に必要なメッセージや関連する会話・記憶が送られます。音声入力を使うと、ブラウザやモデルの音声認識サービスが音声を処理することがあります。何が保存されるかは、各サービスのプライバシーポリシーで確認できます。',
       '会話履歴、単語帳、記憶のページで、保存した項目を確認・削除できます。学習の記録は進捗ページで確認できます。設定やモデルのキーも含めてすべて削除するには、ブラウザの設定でこのサイトのデータを消去します。必要な記録は先にバックアップできます。',
       'サイドバーの「バックアップ」では、データをまとめてダウンロードしたり、以前のバックアップから復元したりできます。復元すると、このブラウザのデータがバックアップの内容に置き換わります。モデルのキーも含まれるので、共有せずに保管してください。会話をテキストで書き出したり、記憶を個別に保存したり、単語帳を Anki に移したりすることもできます。',
@@ -86,7 +86,7 @@ export const privacyCopy = {
   'de-DE': {
     openTitle: 'Open-Source-Webversion',
     open: [
-      'Gespräche, gespeicherte Wörter, Wiederholungen, Erinnerungen, Lernfortschritt, Einstellungen und Modellschlüssel bleiben in diesem Browser. Für die Webversion brauchst du kein Konto. Der Server von Yujian erhält diese Daten nicht. Sie ziehen auch nicht automatisch auf ein anderes Gerät oder in einen anderen Browser mit.',
+      'Die Open-Source-Webversion wird aus dem Code im GitHub-Repository erstellt. „Lizenz“ öffnet die Lizenzdatei des Projekts, „Problem melden“ den Issue-Bereich desselben Projekts. Deine Daten bleiben im privaten Browserspeicher dieser Website, logisch unter /data/: Gespräche, gespeicherte Wörter, Wiederholungen, Erinnerungen und Lernfortschritt liegen in /data/app.db; weitere Lernprofile in /data/profile-<id>.db; Einstellungen in /data/config.json; Modell-API-Schlüssel in /data/secrets.json; und die Modellnutzung in /data/usage.db. Du brauchst kein Konto, der Server von Yujian erhält diese Daten nicht und sie ziehen nicht automatisch auf ein anderes Gerät oder in einen anderen Browser mit.',
       'Der Modelldienst, den du auswählst, erhält, was er für die aktuelle Anfrage braucht, etwa deine Nachricht, passende frühere Gespräche oder Erinnerungen. Bei der Spracheingabe kann der Sprachdienst deines Browsers oder des Modellanbieters die Aufnahme verarbeiten. Was der jeweilige Dienst speichert, steht in seiner Datenschutzerklärung.',
       'Im Gesprächsverlauf, in der Wortliste und bei deinen Erinnerungen kannst du einzelne Einträge ansehen und löschen. Unter Fortschritt siehst du, was du gelernt hast. Wenn du auch Einstellungen und Modellschlüssel entfernen möchtest, lösche die Daten dieser Website in deinen Browsereinstellungen. Vorher kannst du eine Sicherung herunterladen.',
       'Unter „Sicherung“ in der Seitenleiste kannst du eine vollständige Kopie herunterladen oder wiederherstellen. Beim Wiederherstellen werden die Daten in diesem Browser ersetzt. Bewahre die Sicherung geschützt auf, denn sie enthält auch deine Modellschlüssel. Du kannst Gespräche auch als Text exportieren, Erinnerungen herunterladen oder deine Wörter nach Anki mitnehmen.',
@@ -101,7 +101,7 @@ export const privacyCopy = {
   'ko-KR': {
     openTitle: '오픈소스 웹 버전',
     open: [
-      '대화, 단어장, 복습 기록, 기억, 학습 진행 상황, 설정과 모델 키는 지금 쓰는 브라우저에 저장돼요. 계정을 만들 필요가 없고, 이 기록은 Yujian 서버로 전송되지 않아요. 다른 기기나 브라우저에서는 자동으로 이어지지 않아요.',
+      '오픈소스 웹 버전은 GitHub 저장소의 소스 코드로 만들어요. ‘라이선스’는 이 프로젝트의 라이선스 파일, ‘문제 신고’는 같은 프로젝트의 이슈 목록으로 연결돼요. 데이터는 이 사이트 전용 브라우저 비공개 저장소의 논리 경로 /data/에 보관돼요. 대화, 단어장, 복습 기록, 기억과 학습 진행 상황은 /data/app.db에, 추가 학습 프로필은 /data/profile-<id>.db에, 설정은 /data/config.json에, 모델 API 키는 /data/secrets.json에, 모델 사용량은 /data/usage.db에 저장돼요. 계정을 만들 필요가 없고 Yujian 서버로 전송되지 않으며, 다른 기기나 브라우저로도 자동으로 옮겨지지 않아요.',
       '선택한 모델 서비스에는 답변에 필요한 메시지와 관련 대화나 기억이 전달돼요. 음성 입력을 사용하면 브라우저나 모델의 음성 인식 서비스에서 오디오를 처리할 수 있어요. 어떤 정보를 보관하는지는 각 서비스의 개인정보 처리방침에서 확인할 수 있어요.',
       '대화 기록, 단어장, 내 기억에서 항목을 확인하거나 지울 수 있고, 진행 상황에서 학습 기록을 볼 수 있어요. 설정과 모델 키까지 모두 지우려면 브라우저 설정에서 이 사이트의 데이터를 삭제하세요. 그 전에 백업을 받아 둘 수 있어요.',
       '사이드바의 ‘백업’에서 전체 데이터를 내려받거나 복원할 수 있어요. 백업을 복원하면 이 브라우저에 있던 데이터가 백업 내용으로 바뀌어요. 모델 키도 들어 있으니 안전한 곳에 보관하세요. 대화만 텍스트로 저장하거나, 기억을 내보내거나, 단어장을 Anki로 옮길 수도 있어요.',
@@ -116,7 +116,7 @@ export const privacyCopy = {
   'it-IT': {
     openTitle: 'Versione web open source',
     open: [
-      'Conversazioni, parole salvate, ripassi, ricordi, progressi, preferenze e chiavi dei modelli restano in questo browser. La versione web funziona senza account e il server di Yujian non riceve questi dati. Quando cambi browser o dispositivo, i tuoi dati non si trasferiscono automaticamente.',
+      'La versione web open source è realizzata con il codice del repository GitHub. “Licenza” apre la licenza del progetto, mentre “Segnala un problema” apre l’area delle segnalazioni dello stesso progetto. I tuoi dati restano nello spazio privato che il browser riserva a questo sito, nella cartella logica /data/: conversazioni, parole salvate, ripassi, ricordi e progressi sono in /data/app.db; gli altri profili di studio in /data/profile-<id>.db; le preferenze in /data/config.json; le chiavi API dei modelli in /data/secrets.json; e l’uso dei modelli in /data/usage.db. Non serve un account, il server di Yujian non riceve questi dati e nulla passa automaticamente a un altro browser o dispositivo.',
       'Il servizio di modelli che scegli riceve ciò che serve per rispondere alla richiesta, per esempio il tuo messaggio, conversazioni precedenti o ricordi pertinenti. Se usi l’input vocale, l’audio può essere elaborato dal servizio vocale del browser o del modello. L’informativa sulla privacy di ciascun servizio spiega quali dati conserva.',
       'Nella cronologia, nel vocabolario e nei tuoi ricordi puoi vedere o cancellare singoli elementi. Nella sezione Progressi trovi le tue attività di studio. Per cancellare tutto da questo browser, incluse preferenze e chiavi dei modelli, elimina i dati del sito dalle impostazioni del browser. Prima puoi scaricare un backup.',
       'Da “Backup”, nella barra laterale, puoi scaricare o ripristinare una copia completa. Il ripristino sostituisce i dati presenti in questo browser. Tieni il backup al sicuro perché contiene anche le chiavi dei modelli. Puoi anche esportare una conversazione come testo, scaricare i ricordi o trasferire le parole in Anki.',
@@ -131,7 +131,7 @@ export const privacyCopy = {
   'pt-BR': {
     openTitle: 'Versão web de código aberto',
     open: [
-      'Suas conversas, palavras salvas, revisões, memórias, progresso, preferências e chaves dos modelos ficam neste navegador. A versão web funciona sem conta, e o servidor do Yujian não recebe esses dados. Se você trocar de navegador ou de aparelho, os registros não vão junto automaticamente.',
+      'A versão web de código aberto é criada com o código do repositório no GitHub. “Licença” abre a licença do projeto, e “Relatar um problema” leva ao registro de problemas do mesmo projeto. Seus dados ficam no armazenamento privado que o navegador reserva para este site, dentro do diretório lógico /data/: conversas, palavras salvas, revisões, memórias e progresso ficam em /data/app.db; outros perfis de estudo, em /data/profile-<id>.db; preferências, em /data/config.json; chaves de API dos modelos, em /data/secrets.json; e o uso dos modelos, em /data/usage.db. Você não precisa de uma conta, o servidor do Yujian não recebe esses dados e os registros não passam automaticamente para outro navegador ou aparelho.',
       'O serviço de modelo que você escolhe recebe o que precisa para responder ao pedido, como sua mensagem, conversas anteriores ou memórias relacionadas. Quando você usa a entrada por voz, o serviço de fala do navegador ou do modelo pode processar o áudio. A política de privacidade de cada serviço explica o que ele guarda.',
       'Você pode consultar e apagar itens no histórico de conversas, no vocabulário e em suas memórias. Em Progresso, você vê seu histórico de estudos. Para apagar tudo deste navegador, incluindo as preferências e chaves dos modelos, limpe os dados do site nas configurações do navegador. Dá para baixar um backup antes.',
       'Em “Backup”, na barra lateral, você pode baixar ou restaurar uma cópia completa. A restauração substitui os dados deste navegador. Guarde a cópia em um lugar seguro, pois ela inclui as chaves dos modelos. Você também pode exportar uma conversa como texto, baixar suas memórias ou levar as palavras salvas para o Anki.',
@@ -146,7 +146,7 @@ export const privacyCopy = {
   'hi-IN': {
     openTitle: 'ओपन-सोर्स वेब संस्करण',
     open: [
-      'आपकी बातचीत, सहेजे गए शब्द, दोहराई का रिकॉर्ड, यादें, सीखने की प्रगति, पसंद और मॉडल की कुंजियाँ इसी ब्राउज़र में रहती हैं। वेब संस्करण के लिए खाता बनाने की ज़रूरत नहीं है और ये रिकॉर्ड युजियान के सर्वर पर नहीं जाते। दूसरे ब्राउज़र या डिवाइस पर ये अपने-आप नहीं पहुँचते।',
+      'ओपन-सोर्स वेब संस्करण GitHub रिपॉज़िटरी के सोर्स कोड से बना है। “लाइसेंस” इस प्रोजेक्ट की लाइसेंस फ़ाइल खोलता है और “समस्या की रिपोर्ट करें” इसी प्रोजेक्ट के इश्यू ट्रैकर पर ले जाता है। आपका डेटा इस साइट के लिए ब्राउज़र के निजी स्टोरेज में, /data/ नाम के लॉजिकल फ़ोल्डर में रहता है। बातचीत, सहेजे गए शब्द, दोहराई का रिकॉर्ड, यादें और सीखने की प्रगति /data/app.db में, दूसरे लर्निंग प्रोफ़ाइल /data/profile-<id>.db में, पसंद /data/config.json में, मॉडल API कुंजियाँ /data/secrets.json में और मॉडल के इस्तेमाल का हिसाब /data/usage.db में रहता है। खाता बनाने की ज़रूरत नहीं है, ये रिकॉर्ड युजियान के सर्वर पर नहीं जाते और दूसरे ब्राउज़र या डिवाइस पर अपने-आप नहीं पहुँचते।',
       'आपके चुने हुए मॉडल की सेवा को मौजूदा अनुरोध का जवाब देने के लिए ज़रूरी जानकारी मिलती है, जैसे आपका संदेश, उससे जुड़ी पिछली बातचीत या यादें। बोलकर लिखने पर ब्राउज़र या मॉडल की आवाज़ पहचानने वाली सेवा ऑडियो इस्तेमाल कर सकती है। कौन-सी जानकारी रखी जाती है, यह हर सेवा की गोपनीयता नीति में बताया गया है।',
       'आप बातचीत के इतिहास, शब्द-संग्रह और अपनी यादों में जाकर चीज़ें देख और हटा सकते हैं। अपनी पढ़ाई का रिकॉर्ड “प्रगति” में देख सकते हैं। सेटिंग और मॉडल की कुंजियों समेत सारा डेटा हटाने के लिए ब्राउज़र की सेटिंग में इस साइट का डेटा मिटाएँ। इससे पहले आप बैकअप डाउनलोड कर सकते हैं।',
       'साइडबार में “बैकअप” से पूरी कॉपी डाउनलोड कर सकते हैं या पुरानी कॉपी से डेटा वापस ला सकते हैं। बैकअप से डेटा वापस लाने पर इस ब्राउज़र का मौजूदा डेटा बदल जाता है। बैकअप में मॉडल की कुंजियाँ भी होती हैं, इसलिए इसे सुरक्षित रखें। चाहें तो सिर्फ़ कोई बातचीत टेक्स्ट में या अपनी यादें डाउनलोड करें, या सहेजे गए शब्द Anki में ले जाएँ।',

@@ -18,6 +18,7 @@
     "clean:server": "node --input-type=module -e \"import { rm } from 'node:fs/promises'; await rm('dist/server', { recursive: true, force: true })\"",
     "web:dev": "vite --config vite.web.config.ts",
     "web:build": "vite build --config vite.web.config.ts",
+    "web:release": "bash deploy/build-yujian-public.sh",
     "app": "tsx cli/index.ts",
     "test": "tsx --test server/ai/*.test.ts server/*.test.ts src/*.test.ts web/*.test.ts web/node/*.test.ts",
     "typecheck": "vue-tsc --noEmit && tsc -p tsconfig.server.json --noEmit && vue-tsc --noEmit -p tsconfig.web.json",
