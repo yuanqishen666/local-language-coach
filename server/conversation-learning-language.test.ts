@@ -192,6 +192,13 @@ test('looking a word up and translating a message use the language of the conver
   const turn = await send(id, english.learner)
   assert.equal(turn.statusCode, 200, turn.body)
   const messageId = turn.json().assistantMessage.id as string
+  const narration = 'Steam rises from a tray of local dishes on the counter.'
+  const stored = db.prepare('SELECT meta_json FROM messages WHERE id = ?').get(messageId) as { meta_json: string }
+  const messageMeta = JSON.parse(stored.meta_json)
+  db.prepare('UPDATE messages SET meta_json = ? WHERE id = ?').run(JSON.stringify({
+    ...messageMeta,
+    beats: [{ type: 'narration', text: narration }, { type: 'say', text: english.partner }],
+  }), messageId)
 
   await learn('Japanese', 'ja')
   const explained = (term: string) => JSON.stringify({
@@ -213,6 +220,20 @@ test('looking a word up and translating a message use the language of the conver
   // The same word asked about outside any conversation is a different question, not a cached answer.
   assert.match(await lookUp('market'), /Explain a selected Japanese word/)
   assert.match(await lookUp('bread', 'no-such-conversation'), /Explain a selected Japanese word/)
+
+  calls = []
+  answer = () => JSON.stringify({ translation: '柜台上的一盘当地菜肴正冒着热气。' })
+  const narrationTranslation = await app.inject({
+    method: 'POST',
+    url: `/api/conversations/${id}/messages/${messageId}/translation`,
+    payload: { interfaceLocale: 'zh-CN', beatIndex: 0 },
+  })
+  assert.equal(narrationTranslation.statusCode, 200, narrationTranslation.body)
+  assert.match(bodyOf('translation'), /Translate the supplied English message/)
+  assert.ok(bodyOf('translation').includes(narration))
+  assert.ok(!bodyOf('translation').includes(english.partner))
+  const translatedMeta = JSON.parse((db.prepare('SELECT meta_json FROM messages WHERE id = ?').get(messageId) as { meta_json: string }).meta_json)
+  assert.equal(translatedMeta.beatHelp['0'].translations['zh-CN'], '柜台上的一盘当地菜肴正冒着热气。')
 
   calls = []
   answer = () => JSON.stringify({ translation: '真不错！刚出炉的面包最好吃了。你常去哪个市场？' })

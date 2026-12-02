@@ -6,6 +6,7 @@ export interface TextLookupBinding {
   context: string
   onLookup: (term: string, context: string) => void
   enabled?: boolean
+  languageCode?: string
 }
 
 interface LookupDirectiveState {
@@ -29,9 +30,11 @@ export function normalizeLookupTerm(value: string) {
   return term && term.length < LOOKUP_TERM_LIMIT ? term : ''
 }
 
-export function wordAtTextOffset(value: string, offset: number) {
+export function wordAtTextOffset(value: string, offset: number, languageCode?: string) {
   if (!value || offset < 0 || offset > value.length) return ''
-  const segmenter = new Intl.Segmenter(undefined, { granularity: 'word' })
+  let segmenter: Intl.Segmenter
+  try { segmenter = new Intl.Segmenter(languageCode || undefined, { granularity: 'word' }) }
+  catch { segmenter = new Intl.Segmenter(undefined, { granularity: 'word' }) }
   const segments = [...segmenter.segment(value)]
   const segment = segments.find((item) => {
     const end = item.index + item.segment.length
@@ -72,11 +75,11 @@ function textPoint(node: Node, offset: number): { text: string; offset: number }
   return textNode ? { text: textNode.textContent || '', offset: 0 } : null
 }
 
-function wordAtPoint(element: HTMLElement, x: number, y: number) {
+function wordAtPoint(element: HTMLElement, x: number, y: number, languageCode?: string) {
   const point = caretPointAt(element.ownerDocument, x, y)
   if (!point || !containsNode(element, point.node)) return ''
   const text = textPoint(point.node, point.offset)
-  return text ? wordAtTextOffset(text.text, text.offset) : ''
+  return text ? wordAtTextOffset(text.text, text.offset, languageCode) : ''
 }
 
 function clearPress(state: LookupDirectiveState) {
@@ -110,7 +113,7 @@ export const textLookupDirective: ObjectDirective<HTMLElement, TextLookupBinding
       state.pointerStart = { x: event.clientX, y: event.clientY }
       state.pressTimer = setTimeout(() => {
         state.pressTimer = undefined
-        performLookup(state, wordAtPoint(element, event.clientX, event.clientY))
+        performLookup(state, wordAtPoint(element, event.clientX, event.clientY, state.binding.languageCode))
       }, 520)
     }
     state.listeners.pointermove = (event) => {

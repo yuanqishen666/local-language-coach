@@ -28,6 +28,15 @@ const hinting = ref(false)
 const helpError = ref('')
 const showOriginal = ref(false)
 const showHint = ref(false)
+const beatShowTranslation = ref<Record<number, boolean>>({})
+const beatTranslating = ref<Record<number, boolean>>({})
+const beatTranslationErrors = ref<Record<number, string>>({})
+const beatHelpOpen = ref<Record<number, boolean>>({})
+const beatSimplifying = ref<Record<number, boolean>>({})
+const beatHinting = ref<Record<number, boolean>>({})
+const beatHelpErrors = ref<Record<number, string>>({})
+const beatShowOriginal = ref<Record<number, boolean>>({})
+const beatShowHint = ref<Record<number, boolean>>({})
 const isPartnerLine = computed(() => props.message.role === 'assistant')
 // A reply that quotes what was looked up on the web keeps its wording: the sources point at it.
 // A reply told in several parts would come back as one line, without who says what.
@@ -115,7 +124,120 @@ function saySlower() {
 // A reply can be told in several parts: narration, and lines each said by someone named. Any other message is one line.
 const beats = computed(() => replyParts(props.message.content, isPartnerLine.value ? props.message.meta.beats : undefined))
 // Narration is read, never heard, so it stays in view while the lines are held back.
-const narration = computed(() => beats.value.filter((beat) => beat.type === 'narration'))
+const narration = computed(() => beats.value.map((beat, index) => ({ ...beat, index })).filter((beat) => beat.type === 'narration'))
+
+function beatHelp(index: number) {
+  return props.message.meta.beatHelp?.[String(index)]
+}
+
+function ensureBeatHelp(index: number) {
+  props.message.meta.beatHelp ||= {}
+  return props.message.meta.beatHelp[String(index)] ||= {}
+}
+
+function beatTranslation(index: number) {
+  return beatHelp(index)?.translations?.[String(locale.value)] || ''
+}
+
+function beatHint(index: number) {
+  return beatHelp(index)?.hints?.[String(locale.value)] || ''
+}
+
+function beatOriginal(index: number) {
+  return beatHelp(index)?.originalReply || ''
+}
+
+function beatTranslationError(index: number) {
+  return beatTranslationErrors.value[index] || ''
+}
+
+function beatHelpError(index: number) {
+  return beatHelpErrors.value[index] || ''
+}
+
+function beatSlowId(index: number) {
+  return `message-${props.message.id}-beat-${index}-slow`
+}
+
+function beatSlowPlaying(index: number) {
+  return browserSpeech.activeId.value === beatSlowId(index)
+}
+
+async function toggleBeatTranslation(index: number) {
+  if (beatTranslation(index)) {
+    beatShowTranslation.value[index] = !beatShowTranslation.value[index]
+    return
+  }
+  if (beatTranslating.value[index]) return
+  beatTranslating.value[index] = true
+  beatTranslationErrors.value[index] = ''
+  try {
+    const requestedLocale = String(locale.value)
+    const data = await api.post<{ translation: string; interfaceLocale: string }>(`${messagePath.value}/translation`, { interfaceLocale: requestedLocale, beatIndex: index })
+    const state = ensureBeatHelp(index)
+    state.translations ||= {}
+    state.translations[data.interfaceLocale] = data.translation
+    beatShowTranslation.value[index] = data.interfaceLocale === String(locale.value)
+    signal('translate')
+  } catch (error) {
+    beatTranslationErrors.value[index] = translationErrorMessage(error, String(locale.value))
+  } finally { beatTranslating.value[index] = false }
+}
+
+async function giveBeatHint(index: number) {
+  if (beatHint(index)) {
+    beatShowHint.value[index] = !beatShowHint.value[index]
+    return
+  }
+  if (beatHinting.value[index]) return
+  beatHinting.value[index] = true
+  beatHelpErrors.value[index] = ''
+  try {
+    const data = await api.post<{ hint: string; interfaceLocale: string; lowered?: boolean; level?: LevelAfterHelp }>(`${messagePath.value}/hint`, { interfaceLocale: String(locale.value), beatIndex: index })
+    const state = ensureBeatHelp(index)
+    state.hints ||= {}
+    state.hints[data.interfaceLocale] = data.hint
+    beatShowHint.value[index] = data.interfaceLocale === String(locale.value)
+    if (data.level) emit('level', { ...data.level, lowered: data.lowered })
+  } catch (error) {
+    beatHelpErrors.value[index] = helpFailure(error, 'common.operationFailed')
+  } finally { beatHinting.value[index] = false }
+}
+
+async function sayBeatSimpler(index: number) {
+  const selected = props.message.meta.beats?.[index]
+  if (beatSimplifying.value[index] || selected?.type !== 'narration') return
+  beatSimplifying.value[index] = true
+  beatHelpErrors.value[index] = ''
+  try {
+    const data = await api.post<{ content: string; originalReply: string; simplerCount: number; lowered: boolean; level: LevelAfterHelp }>(`${messagePath.value}/simpler`, { beatIndex: index })
+    selected.text = data.content
+    const state = ensureBeatHelp(index)
+    state.originalReply = data.originalReply
+    state.simplerCount = data.simplerCount
+    delete state.translations
+    delete state.hints
+    beatShowTranslation.value[index] = false
+    beatShowHint.value[index] = false
+    beatShowOriginal.value[index] = false
+    emit('level', { ...data.level, lowered: data.lowered })
+  } catch (error) {
+    beatHelpErrors.value[index] = helpFailure(error, 'help.simplerFailed')
+  } finally { beatSimplifying.value[index] = false }
+}
+
+function sayBeatSlower(index: number) {
+  const selected = props.message.meta.beats?.[index]
+  if (selected?.type !== 'narration') return
+  const outcome = browserSpeech.speak({
+    id: beatSlowId(index),
+    text: selected.text,
+    languageCode: props.targetLanguageCode,
+    rate: spokenRate(store.settings?.learning.speechRate, SLOWER),
+    onError: (failure) => store.notify(speechFailure(failure)),
+  })
+  if (outcome === 'started') signal('slower')
+}
 
 // Heard before seen: the text of this line stays out of view until it is asked for.
 const textHidden = computed(() => isPartnerLine.value && textHeld(props.message.id))
@@ -148,8 +270,8 @@ function revealText() {
   signal('reveal')
 }
 
-function pickWord(term: string) {
-  emit('lookup', term, props.message.content)
+function pickWord(term: string, context = props.message.content) {
+  emit('lookup', term, context)
   signal('lookup')
 }
 const groundingLinks = computed(() => (props.message.role === 'assistant' ? props.message.meta.grounding?.citations || [] : [])
@@ -207,9 +329,9 @@ async function toggleTranslation() {
   } finally { translating.value = false }
 }
 
-function lookupText(context: string, enabled = true) {
-  return { context, enabled, onLookup: (term: string, sentence: string) => { emit('lookup', term, sentence); signal('lookup') } }
+function lookupText(context: string, enabled = true, languageCode?: string) {
+  return { context, enabled, languageCode, onLookup: (term: string, sentence: string) => { emit('lookup', term, sentence); signal('lookup') } }
 }
 
-  return { route, t, locale, showTranslation, translating, translationError, SLOWER, store, helpOpen, simplifying, hinting, helpError, showOriginal, showHint, isPartnerLine, canSimplify, lineHint, slowId, slowPlaying, canHear, conversationPath, messagePath, signal, helpFailure, saySimpler, giveHint, speechFailure, saySlower, beats, narration, textHidden, sentences, wholeId, partPrefix, wholePlaying, partPlaying, hearAgain, revealText, pickWord, groundingLinks, coachingVisible, memoryCandidates, usedMemories, memoryLayer, memoryDestination, toggleTranslation, lookupText }
+  return { route, t, locale, showTranslation, translating, translationError, SLOWER, store, helpOpen, simplifying, hinting, helpError, showOriginal, showHint, beatShowTranslation, beatTranslating, beatTranslationErrors, beatHelpOpen, beatSimplifying, beatHinting, beatHelpErrors, beatShowOriginal, beatShowHint, isPartnerLine, canSimplify, lineHint, slowId, slowPlaying, canHear, conversationPath, messagePath, signal, helpFailure, saySimpler, giveHint, speechFailure, saySlower, beats, narration, beatHelp, ensureBeatHelp, beatTranslation, beatHint, beatOriginal, beatTranslationError, beatHelpError, beatSlowId, beatSlowPlaying, toggleBeatTranslation, giveBeatHint, sayBeatSimpler, sayBeatSlower, textHidden, sentences, wholeId, partPrefix, wholePlaying, partPlaying, hearAgain, revealText, pickWord, groundingLinks, coachingVisible, memoryCandidates, usedMemories, memoryLayer, memoryDestination, toggleTranslation, lookupText }
 }

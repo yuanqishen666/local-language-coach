@@ -107,6 +107,13 @@ export interface MessageMeta {
   roleReplyTranslations?: Record<string, string>
   /** The reply told in several parts, in order. Absent when it is the one line in the message's content. */
   beats?: ReplyBeat[]
+  /** Translation and help created for one narration beat, keyed by its index in beats. */
+  beatHelp?: Record<string, {
+    translations?: Record<string, string>
+    hints?: Record<string, string>
+    originalReply?: string
+    simplerCount?: number
+  }>
   /** A short answer, in the learner's own language, to something they asked in it. */
   aside?: string
   /** The line as it was first written, kept when it has been said again more simply. */

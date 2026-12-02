@@ -973,24 +973,49 @@ export function registerRoutes(app: FastifyInstance, options: RouteOptions) {
     finally { if (inFlightTurns().get(inFlightKey) === task) inFlightTurns().delete(inFlightKey) }
   })
 
-  app.post<{ Params: { id: string; messageId: string }; Body: { interfaceLocale?: string } }>('/api/conversations/:id/messages/:messageId/translation', async (request) => {
+  app.post<{ Params: { id: string; messageId: string }; Body: { interfaceLocale?: string; beatIndex?: number } }>('/api/conversations/:id/messages/:messageId/translation', async (request) => {
     const conversation = row<Record<string, any>>('SELECT * FROM conversations WHERE id = ?', request.params.id)
     if (!conversation) throw Object.assign(new Error('Conversation not found'), { statusCode: 404 })
     const message = row<Record<string, any>>('SELECT * FROM messages WHERE id = ? AND conversation_id = ? AND role = ?', request.params.messageId, request.params.id, 'assistant')
     if (!message) throw Object.assign(new Error('Assistant message not found'), { statusCode: 404 })
+    const storedMessageId = message.id
     const current = await getConfig()
     const interfaceLocale = normalizeUiLocale(request.body?.interfaceLocale, current.ui.locale)
     const meta = safeJson<Record<string, any>>(message.meta_json, {})
-    const translations: Record<string, string> = meta.roleReplyTranslations && typeof meta.roleReplyTranslations === 'object'
-      ? meta.roleReplyTranslations
-      : {}
+    const requestedBeat = request.body?.beatIndex
+    if (requestedBeat !== undefined && (!Number.isInteger(requestedBeat) || requestedBeat < 0)) {
+      throw Object.assign(new Error('Invalid narration index'), { statusCode: 400, code: 'INVALID_BEAT_INDEX' })
+    }
+    const beatIndex = requestedBeat
+    const beat = beatIndex === undefined || !Array.isArray(meta.beats) ? undefined : meta.beats[beatIndex]
+    if (beatIndex !== undefined && (beat?.type !== 'narration' || typeof beat.text !== 'string' || !beat.text.trim())) {
+      throw Object.assign(new Error('Narration not found'), { statusCode: 404, code: 'NARRATION_NOT_FOUND' })
+    }
+    const content = beatIndex === undefined ? message.content : beat.text.trim()
+    const beatState = beatIndex === undefined ? undefined : meta.beatHelp?.[String(beatIndex)]
+    const translations: Record<string, string> = beatIndex === undefined
+      ? meta.roleReplyTranslations && typeof meta.roleReplyTranslations === 'object' ? meta.roleReplyTranslations : {}
+      : beatState?.translations && typeof beatState.translations === 'object' ? beatState.translations : {}
+    function storeTranslation(translation: string) {
+      const latest = safeJson<Record<string, any>>(row<{ meta_json: string | null }>('SELECT meta_json FROM messages WHERE id = ?', storedMessageId)?.meta_json, {})
+      if (beatIndex === undefined) {
+        const currentTranslations = latest.roleReplyTranslations && typeof latest.roleReplyTranslations === 'object' ? latest.roleReplyTranslations : {}
+        latest.roleReplyTranslations = { ...currentTranslations, [interfaceLocale]: translation }
+      } else {
+        const help = latest.beatHelp && typeof latest.beatHelp === 'object' ? latest.beatHelp : {}
+        const state = help[String(beatIndex)] && typeof help[String(beatIndex)] === 'object' ? help[String(beatIndex)] : {}
+        const currentTranslations = state.translations && typeof state.translations === 'object' ? state.translations : {}
+        latest.beatHelp = { ...help, [String(beatIndex)]: { ...state, translations: { ...currentTranslations, [interfaceLocale]: translation } } }
+      }
+      db.prepare('UPDATE messages SET meta_json = ? WHERE id = ?').run(JSON.stringify(latest), storedMessageId)
+    }
     if (typeof translations[interfaceLocale] === 'string' && translations[interfaceLocale]) {
       return { translation: translations[interfaceLocale], interfaceLocale, cached: true, cacheSource: 'message' }
     }
     const setup = setupForConversation(conversation)
     const learning = recordedLearningLanguage(conversation)
     const cacheKey = translationCacheKey({
-      content: message.content,
+      content,
       targetLanguageCode: (learning || current.learning).targetLanguageCode,
       interfaceLocale,
       setup,
@@ -999,8 +1024,7 @@ export function registerRoutes(app: FastifyInstance, options: RouteOptions) {
     if (cached) {
       const now = new Date().toISOString()
       db.prepare('UPDATE translation_cache SET hit_count = hit_count + 1, last_accessed = ? WHERE cache_key = ?').run(now, cacheKey)
-      meta.roleReplyTranslations = { ...translations, [interfaceLocale]: cached.translation }
-      db.prepare('UPDATE messages SET meta_json = ? WHERE id = ?').run(JSON.stringify(meta), message.id)
+      storeTranslation(cached.translation)
       return { translation: cached.translation, interfaceLocale, cached: true, cacheSource: 'shared' }
     }
     const running = inFlightTranslations().get(cacheKey)
@@ -1009,7 +1033,7 @@ export function registerRoutes(app: FastifyInstance, options: RouteOptions) {
       translation = await running
     } else {
       const task = (async () => {
-        const generated = await translateMessage(message.content, setup, interfaceLocale, learning)
+        const generated = await translateMessage(content, setup, interfaceLocale, learning)
         const now = new Date().toISOString()
         db.prepare(`INSERT INTO translation_cache (cache_key, translation, created_at, last_accessed)
           VALUES (?, ?, ?, ?)
@@ -1023,8 +1047,7 @@ export function registerRoutes(app: FastifyInstance, options: RouteOptions) {
       try { translation = await task }
       finally { if (inFlightTranslations().get(cacheKey) === task) inFlightTranslations().delete(cacheKey) }
     }
-    meta.roleReplyTranslations = { ...translations, [interfaceLocale]: translation }
-    db.prepare('UPDATE messages SET meta_json = ? WHERE id = ?').run(JSON.stringify(meta), message.id)
+    storeTranslation(translation)
     return { translation, interfaceLocale, cached: Boolean(running), cacheSource: running ? 'inflight' : 'generated' }
   })
 

@@ -18,3 +18,7 @@ test('finds the word under a long-press point', () => {
   assert.equal(wordAtTextOffset('written normally here', 7), '')
   assert.equal(wordAtTextOffset('written normally here', 8), 'normally')
 })
+
+test('segments a long-pressed word with the configured learning language', () => {
+  assert.equal(wordAtTextOffset('今日は市場です', 3, 'ja'), '市場')
+})

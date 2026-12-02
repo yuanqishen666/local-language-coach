@@ -18,7 +18,7 @@ const emit = defineEmits<{
   undo: [item: NonNullable<MessageMeta['memoryCandidates']>[number]]
   level: [level: LevelAfterHelp]
 }>()
-const { t, locale, showTranslation, translating, translationError, groundingLinks, coachingVisible, memoryCandidates, usedMemories, memoryLayer, memoryDestination, toggleTranslation, lookupText, helpOpen, simplifying, hinting, helpError, showOriginal, showHint, canSimplify, lineHint, slowPlaying, canHear, saySimpler, giveHint, saySlower, pickWord, textHidden, sentences, wholePlaying, partPlaying, hearAgain, revealText, beats, narration } = useMessageBubble(props, emit)
+const { t, locale, showTranslation, translating, translationError, groundingLinks, coachingVisible, memoryCandidates, usedMemories, memoryLayer, memoryDestination, toggleTranslation, lookupText, helpOpen, simplifying, hinting, helpError, showOriginal, showHint, canSimplify, lineHint, slowPlaying, canHear, saySimpler, giveHint, saySlower, pickWord, textHidden, sentences, wholePlaying, partPlaying, hearAgain, revealText, beats, narration, beatShowTranslation, beatTranslating, beatHelpOpen, beatSimplifying, beatHinting, beatShowOriginal, beatShowHint, beatTranslation, beatHint, beatOriginal, beatTranslationError, beatHelpError, beatSlowPlaying, toggleBeatTranslation, giveBeatHint, sayBeatSimpler, sayBeatSlower } = useMessageBubble(props, emit)
 
 // Presentation only: corrections become margin notes, tied to the words they are about. A note
 // says what sort of remark it is and shows the change; the reasoning opens when it is clicked.
@@ -109,7 +109,27 @@ function pick(index: number) {
     <div class="y-msg">
       <template v-if="message.role === 'assistant'">
         <p v-if="message.meta.aside" class="y-aside" :aria-label="t('help.aside')">{{ message.meta.aside }}</p>
-        <template v-if="textHidden"><p v-for="(beat, at) in narration" :key="at" class="reply-told">{{ beat.text }}</p></template>
+        <template v-if="textHidden">
+          <template v-for="beat in narration" :key="beat.index">
+            <p v-text-lookup="lookupText(beat.text, true, targetLanguageCode)" class="reply-told" :class="{ words: beatHelpOpen[beat.index] }" :lang="targetLanguageCode"><WordText :text="beat.text" :language-code="targetLanguageCode" @pick="(term) => pickWord(term, beat.text)" /></p>
+            <p v-if="beatShowOriginal[beat.index] && beatOriginal(beat.index)" class="y-gloss y-was" :lang="targetLanguageCode">{{ beatOriginal(beat.index) }}</p>
+            <p v-if="beatShowTranslation[beat.index] && beatTranslation(beat.index)" class="y-gloss">{{ beatTranslation(beat.index) }}</p>
+            <p v-if="beatShowHint[beat.index] && beatHint(beat.index)" class="y-gloss y-hint">{{ beatHint(beat.index) }}</p>
+            <p v-if="beatTranslationError(beat.index)" class="y-error" role="alert">{{ beatTranslationError(beat.index) }}</p>
+            <p v-if="beatHelpError(beat.index)" class="y-error" role="alert">{{ beatHelpError(beat.index) }}</p>
+            <div class="y-tools">
+              <button type="button" class="y-link" :class="{ on: beatShowTranslation[beat.index] }" :disabled="beatTranslating[beat.index]" @click="toggleBeatTranslation(beat.index)"><Icon name="language" :size="13" :weight="2" />{{ beatTranslating[beat.index] ? t('message.translating') : beatShowTranslation[beat.index] ? t('message.hideTranslation') : t('message.showTranslation') }}</button>
+              <Speak :speech-id="`message-${message.id}-beat-${beat.index}`" :text="beat.text" :language-code="targetLanguageCode" show-label />
+              <button type="button" class="y-link" :class="{ on: beatHelpOpen[beat.index] }" :aria-expanded="Boolean(beatHelpOpen[beat.index])" @click="beatHelpOpen[beat.index] = !beatHelpOpen[beat.index]"><Icon name="help" :size="13" :weight="2" />{{ t('help.title') }}<Icon name="chevron" :size="12" :weight="2.2" class="turn" /></button>
+            </div>
+            <div v-if="beatHelpOpen[beat.index]" class="y-tools y-help" role="group" :aria-label="t('help.title')">
+              <button v-tip="t('help.simplerTip')" type="button" class="y-link" :disabled="beatSimplifying[beat.index]" @click="sayBeatSimpler(beat.index)">{{ beatSimplifying[beat.index] ? t('help.simplifying') : t('help.simpler') }}</button>
+              <button v-if="canHear" v-tip="t('help.slowerTip')" type="button" class="y-link" :class="{ on: beatSlowPlaying(beat.index) }" @click="sayBeatSlower(beat.index)">{{ t('help.slower') }}</button>
+              <button v-tip="t('help.hintTip')" type="button" class="y-link" :class="{ on: beatShowHint[beat.index] && Boolean(beatHint(beat.index)) }" :disabled="beatHinting[beat.index]" @click="giveBeatHint(beat.index)">{{ beatHinting[beat.index] ? t('help.hinting') : t('help.hint') }}</button>
+              <button v-if="beatOriginal(beat.index)" type="button" class="y-link" :class="{ on: beatShowOriginal[beat.index] }" @click="beatShowOriginal[beat.index] = !beatShowOriginal[beat.index]">{{ t(beatShowOriginal[beat.index] ? 'help.hideOriginal' : 'help.showOriginal') }}</button>
+            </div>
+          </template>
+        </template>
         <div v-if="textHidden" class="y-held" role="group" :aria-label="t('settings.listenFirst')">
           <button type="button" class="y-btn sm" :class="{ live: wholePlaying }" @click="hearAgain()"><Icon :name="wholePlaying ? 'stop' : 'volume'" :size="14" :weight="2" />{{ wholePlaying ? t('speech.stop') : t('listen.again') }}</button>
           <button v-tip="t('help.slowerTip')" type="button" class="y-link" :class="{ on: slowPlaying }" @click="saySlower">{{ t('listen.slow') }}</button>
@@ -118,10 +138,28 @@ function pick(index: number) {
         </div>
         <template v-else>
         <template v-for="(beat, at) in beats" :key="at">
-          <p v-if="beat.type === 'narration'" class="reply-told">{{ beat.text }}</p>
+          <template v-if="beat.type === 'narration'">
+            <p v-text-lookup="lookupText(beat.text, true, targetLanguageCode)" class="reply-told" :class="{ words: beatHelpOpen[at] }" :lang="targetLanguageCode"><WordText :text="beat.text" :language-code="targetLanguageCode" @pick="(term) => pickWord(term, beat.text)" /></p>
+            <p v-if="beatShowOriginal[at] && beatOriginal(at)" class="y-gloss y-was" :lang="targetLanguageCode">{{ beatOriginal(at) }}</p>
+            <p v-if="beatShowTranslation[at] && beatTranslation(at)" class="y-gloss">{{ beatTranslation(at) }}</p>
+            <p v-if="beatShowHint[at] && beatHint(at)" class="y-gloss y-hint">{{ beatHint(at) }}</p>
+            <p v-if="beatTranslationError(at)" class="y-error" role="alert">{{ beatTranslationError(at) }}</p>
+            <p v-if="beatHelpError(at)" class="y-error" role="alert">{{ beatHelpError(at) }}</p>
+            <div class="y-tools">
+              <button type="button" class="y-link" :class="{ on: beatShowTranslation[at] }" :disabled="beatTranslating[at]" @click="toggleBeatTranslation(at)"><Icon name="language" :size="13" :weight="2" />{{ beatTranslating[at] ? t('message.translating') : beatShowTranslation[at] ? t('message.hideTranslation') : t('message.showTranslation') }}</button>
+              <Speak :speech-id="`message-${message.id}-beat-${at}`" :text="beat.text" :language-code="targetLanguageCode" show-label />
+              <button type="button" class="y-link" :class="{ on: beatHelpOpen[at] }" :aria-expanded="Boolean(beatHelpOpen[at])" @click="beatHelpOpen[at] = !beatHelpOpen[at]"><Icon name="help" :size="13" :weight="2" />{{ t('help.title') }}<Icon name="chevron" :size="12" :weight="2.2" class="turn" /></button>
+            </div>
+            <div v-if="beatHelpOpen[at]" class="y-tools y-help" role="group" :aria-label="t('help.title')">
+              <button v-tip="t('help.simplerTip')" type="button" class="y-link" :disabled="beatSimplifying[at]" @click="sayBeatSimpler(at)">{{ beatSimplifying[at] ? t('help.simplifying') : t('help.simpler') }}</button>
+              <button v-if="canHear" v-tip="t('help.slowerTip')" type="button" class="y-link" :class="{ on: beatSlowPlaying(at) }" @click="sayBeatSlower(at)">{{ t('help.slower') }}</button>
+              <button v-tip="t('help.hintTip')" type="button" class="y-link" :class="{ on: beatShowHint[at] && Boolean(beatHint(at)) }" :disabled="beatHinting[at]" @click="giveBeatHint(at)">{{ beatHinting[at] ? t('help.hinting') : t('help.hint') }}</button>
+              <button v-if="beatOriginal(at)" type="button" class="y-link" :class="{ on: beatShowOriginal[at] }" @click="beatShowOriginal[at] = !beatShowOriginal[at]">{{ t(beatShowOriginal[at] ? 'help.hideOriginal' : 'help.showOriginal') }}</button>
+            </div>
+          </template>
           <template v-else>
             <small v-if="beat.name" class="reply-name">{{ beat.name }}</small>
-            <p v-text-lookup="lookupText(beat.text)" class="y-line" :class="{ words: helpOpen }" :lang="targetLanguageCode"><WordText :text="beat.text" :language-code="targetLanguageCode" @pick="pickWord" /></p>
+            <p v-text-lookup="lookupText(beat.text, true, targetLanguageCode)" class="y-line" :class="{ words: helpOpen }" :lang="targetLanguageCode"><WordText :text="beat.text" :language-code="targetLanguageCode" @pick="(term) => pickWord(term, beat.text)" /></p>
           </template>
         </template>
         <p v-if="showOriginal && message.meta.originalReply" class="y-gloss y-was" :lang="targetLanguageCode">{{ message.meta.originalReply }}</p>

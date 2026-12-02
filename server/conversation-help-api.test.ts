@@ -97,6 +97,9 @@ const simplestReply = 'Good! I like bread. Where is the market?'
 const learnerLine = 'Yesterday I went to the market and bought two loaves of bread for my family.'
 const hintZh = '对方在夸新鲜面包，并问你常去哪个市场。fresh = 新鲜的；market = 市场。'
 const hintEs = 'Tu compañero elogia el pan recién hecho y te pregunta a qué mercado vas. fresh = recién hecho; market = mercado.'
+const narrationLine = 'Steam rises from a tray of local dishes on the counter.'
+const simplerNarration = 'Steam rises from food on the counter.'
+const narrationHint = '柜台上的食物正冒着热气。steam rises = 热气升起。'
 
 function stages(overrides: Partial<Record<Stage, (call: ModelCall) => string>> = {}) {
   return (call: ModelCall) => {
@@ -149,12 +152,12 @@ async function conversation(conversationId: string, locale = 'zh-CN') {
   return response.json() as { level: { replyStep: number }; messages: Array<{ id: string; role: string; content: string; meta: Record<string, any> }> }
 }
 
-function simpler(conversationId: string, lineId: string) {
-  return app.inject({ method: 'POST', url: `/api/conversations/${conversationId}/messages/${lineId}/simpler`, payload: {} })
+function simpler(conversationId: string, lineId: string, beatIndex?: number) {
+  return app.inject({ method: 'POST', url: `/api/conversations/${conversationId}/messages/${lineId}/simpler`, payload: beatIndex === undefined ? {} : { beatIndex } })
 }
 
-function hint(conversationId: string, lineId: string, interfaceLocale = 'zh-CN') {
-  return app.inject({ method: 'POST', url: `/api/conversations/${conversationId}/messages/${lineId}/hint`, payload: { interfaceLocale } })
+function hint(conversationId: string, lineId: string, interfaceLocale = 'zh-CN', beatIndex?: number) {
+  return app.inject({ method: 'POST', url: `/api/conversations/${conversationId}/messages/${lineId}/hint`, payload: { interfaceLocale, ...(beatIndex === undefined ? {} : { beatIndex }) } })
 }
 
 function signalOf(lineId: string) {
@@ -278,6 +281,38 @@ test('what was written about the first wording goes when the line is rewritten',
   calls = []
   assert.equal((await hint(conversationId, lineId)).json().cached, false)
   assert.ok(stage('hint')[0].body.includes('I like fresh bread'))
+})
+
+test('a narration beat keeps its own simpler wording and hint without changing the spoken line', async () => {
+  const { conversationId, lineId } = await withLine()
+  const meta = storedMeta(lineId)
+  db.prepare('UPDATE messages SET meta_json = ? WHERE id = ?').run(JSON.stringify({
+    ...meta,
+    beats: [{ type: 'narration', text: narrationLine }, { type: 'say', text: plainReply }],
+  }), lineId)
+  answer = stages({
+    simpler: () => JSON.stringify({ text: simplerNarration }),
+    hint: () => JSON.stringify({ hint: narrationHint }),
+  })
+  calls = []
+
+  const rewritten = await simpler(conversationId, lineId, 0)
+  assert.equal(rewritten.statusCode, 200, rewritten.body)
+  assert.equal(rewritten.json().content, simplerNarration)
+  assert.ok(stage('simpler')[0].body.includes(narrationLine))
+  const afterRewrite = storedMeta(lineId)
+  assert.equal(afterRewrite.beats[0].text, simplerNarration)
+  assert.equal(afterRewrite.beatHelp['0'].originalReply, narrationLine)
+  assert.equal((await conversation(conversationId)).messages.find((message) => message.id === lineId)!.content, plainReply)
+
+  calls = []
+  const helped = await hint(conversationId, lineId, 'zh-CN', 0)
+  assert.equal(helped.statusCode, 200, helped.body)
+  assert.equal(helped.json().hint, narrationHint)
+  assert.ok(stage('hint')[0].body.includes(simplerNarration))
+  assert.equal(storedMeta(lineId).beatHelp['0'].hints['zh-CN'], narrationHint)
+  assert.equal((await hint(conversationId, lineId, 'zh-CN', 0)).json().cached, true)
+  assert.equal(stage('hint').length, 1)
 })
 
 test('a line built on looked-up material is not rewritten', async () => {

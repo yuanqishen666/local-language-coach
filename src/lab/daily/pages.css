@@ -729,7 +729,7 @@
 
 /* Help with a partner's line, and the difficulty of the conversation */
 .y-aside { justify-self: start; max-width: 100%; padding: 6px 10px; border-radius: 10px; background: var(--y-tint); font-size: 13.5px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }
-.y-line.words .lab-word { text-decoration: underline dotted var(--y-mute) 1px; text-underline-offset: 4px; }
+:is(.y-line, .reply-told).words .lab-word { text-decoration: underline dotted var(--y-mute) 1px; text-underline-offset: 4px; }
 .y-tools.y-help { margin-top: 0; opacity: 1; }
 .y-was { color: var(--y-mute); }
 .y-hint { border-left-color: var(--y-accent); }
